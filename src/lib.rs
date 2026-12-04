@@ -10,7 +10,7 @@
 //! `00-1b-44-11-3a-b7`, `001b.4411.3ab7` — and this presents the one
 //! spelling, lowercase and colon-separated, passed. Like every name read off
 //! a connection the mechanism identifies and never authenticates
-//! ([`xcore::mechanism::mac`]): an address is set in software on most
+//! ([`mechanism`]): an address is set in software on most
 //! adapters.
 //!
 //! Only a pushed Stream has a peer; a detected or scheduled arrival presents
@@ -24,13 +24,28 @@ use context::property::PEER_MAC;
 use identify::{IdentifyError, Presented, StreamArrival, TransportIdentifier};
 use xcore::{Arriving, Mechanism};
 
+/// The mechanism this module implements, declared here.
+///
+/// The peer's link-layer address, where a fieldbus or Ethernet transport
+/// reports one.
+#[must_use]
+pub fn mechanism() -> Mechanism {
+    Mechanism::declare(
+        env!("CARGO_PKG_NAME"),
+        "mac",
+        xcore::IdentityClass::SharedSecret,
+        xcore::Layer::Transport,
+        xcore::Assurance::Identifies,
+    )
+}
+
 /// Reads the peer's link-layer address.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct MacIdentifier;
 
 impl TransportIdentifier for MacIdentifier {
     fn mechanism(&self) -> Mechanism {
-        xcore::mechanism::mac()
+        crate::mechanism()
     }
 
     fn identify(&self, arrival: &StreamArrival<'_>) -> Result<Option<Presented>, IdentifyError> {
