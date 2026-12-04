@@ -1,8 +1,8 @@
 # xmip-core-identify-mac
 
-Identify by mac: the peer's link-layer address where the transport reports one; a transport-layer claim, passed. A technology of [xmip-core-identify](https://github.com/IlleNilsson/xmip-core-identify).
+Identify by mac: the peer's link-layer address where the transport reports one; a transport-layer claim, passed. A technology of [xmip-core-identify](https://github.com/xmip-io/xmip-core-identify).
 
 ## Verification
 
 The included workflow is manual-only and calls the versioned shared workflow at
-`IlleNilsson/.github@v1`.
+`xmip-io/.github@v1`.

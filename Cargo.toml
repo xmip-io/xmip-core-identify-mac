@@ -3,7 +3,7 @@ name = "xmip-core-identify-mac"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-identify-mac"
+repository = "https://github.com/xmip-io/xmip-core-identify-mac"
 description = "Identify by mac: the peer's link-layer address where the transport reports one; a transport-layer claim, passed. A xmip-core-identify technology."
 publish.workspace = true
 
