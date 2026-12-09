@@ -102,8 +102,8 @@ mod tests {
 
         let claim = MacIdentifier
             .identify(&arrival)
-            .expect("read")
-            .expect("a claim");
+            .expect("the arrival should be read")
+            .expect("the arrival should carry a claim");
 
         assert_eq!(claim.value, "00:1b:44:11:3a:b7");
         assert_eq!(claim.mechanism.name(), "mac");
@@ -116,7 +116,10 @@ mod tests {
     #[test]
     fn every_common_spelling_reads_as_the_same_address() {
         for spelling in ["00:1b:44:11:3a:b7", "001b.4411.3ab7", "001B44113AB7"] {
-            assert_eq!(normalize(spelling).expect("read"), "00:1b:44:11:3a:b7");
+            assert_eq!(
+                normalize(spelling).expect("the spelling should be read"),
+                "00:1b:44:11:3a:b7"
+            );
         }
     }
 
@@ -125,7 +128,12 @@ mod tests {
         let facts = facts(&[("peer.address", "192.0.2.10")]);
         let arrival = StreamArrival::new(Arriving::Pushed, "https://xmip/in", &facts);
 
-        assert!(MacIdentifier.identify(&arrival).expect("read").is_none());
+        assert!(
+            MacIdentifier
+                .identify(&arrival)
+                .expect("the arrival should be read")
+                .is_none()
+        );
     }
 
     #[test]
@@ -133,7 +141,9 @@ mod tests {
         let facts = facts(&[("peer.mac", "00:1b:44:11:3a")]);
         let arrival = StreamArrival::new(Arriving::Pushed, "enip://plc-7", &facts);
 
-        let failure = MacIdentifier.identify(&arrival).expect_err("five octets");
+        let failure = MacIdentifier
+            .identify(&arrival)
+            .expect_err("an address of five octets should be refused");
 
         assert_eq!(
             failure.to_string(),
@@ -146,6 +156,11 @@ mod tests {
         let facts = facts(&[("peer.mac", "00:1b:44:11:3a:b7")]);
         let arrival = StreamArrival::new(Arriving::Scheduled, "modbus://plc-7", &facts);
 
-        assert!(MacIdentifier.identify(&arrival).expect("read").is_none());
+        assert!(
+            MacIdentifier
+                .identify(&arrival)
+                .expect("the arrival should be read")
+                .is_none()
+        );
     }
 }
